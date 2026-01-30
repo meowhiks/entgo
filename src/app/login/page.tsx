@@ -1,0 +1,100 @@
+import Link from "next/link";
+import AuthPanel from "@/components/auth-panel";
+import SocialAuthIcons from "@/components/social-auth-icons";
+
+export default function LoginPage() {
+  return (
+    <div className="min-h-screen flex flex-col lg:flex-row bg-white dark:bg-[#1a1a1a] transition-colors">
+      {/* Left — Form */}
+      <div className="flex-1 flex flex-col justify-center items-center px-8 md:px-12 lg:px-16 xl:px-20 py-16 lg:py-0">
+        <div className="w-full max-w-[400px] mx-auto">
+          {/* Logo */}
+          <Link href="/" className="inline-flex items-center gap-2 mb-10">
+            <div className="w-10 h-10 rounded-xl bg-[#9E6752] flex items-center justify-center">
+              <span className="text-white font-bold text-lg">E</span>
+            </div>
+            <span className="text-2xl font-bold">
+              <span className="text-[#2D4354] dark:text-[#e5e5e5]">ENT</span>
+              <span className="text-[#9E6752]">go</span>
+            </span>
+          </Link>
+
+          <h1 className="text-3xl font-bold text-[#2D4354] dark:text-[#e5e5e5] mb-2">Добро пожаловать в ENTgo</h1>
+          <p className="text-[#73766A] dark:text-[#a0a0a0] mb-8">Войдите в аккаунт, чтобы продолжить подготовку к ЕНТ</p>
+
+          {/* Form */}
+          <form className="space-y-5">
+            <div>
+              <label className="block text-sm font-medium text-[#2D4354] dark:text-[#e5e5e5] mb-2">Email *</label>
+              <div className="relative">
+                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[#73766A] dark:text-[#a0a0a0]">
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                </span>
+                <input
+                  type="email"
+                  placeholder="Введите email"
+                  className="w-full pl-12 pr-4 py-3.5 rounded-xl border border-[#73766A]/25 dark:border-[#404040] bg-white dark:bg-[#252525] focus:outline-none focus:border-[#9E6752] transition-colors text-[#2D4354] dark:text-[#e5e5e5] placeholder-[#73766A] dark:placeholder-[#a0a0a0]"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-[#2D4354] dark:text-[#e5e5e5] mb-2">Пароль *</label>
+              <div className="relative">
+                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[#73766A] dark:text-[#a0a0a0]">
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                  </svg>
+                </span>
+                <input
+                  type="password"
+                  placeholder="Введите пароль"
+                  className="w-full pl-12 pr-12 py-3.5 rounded-xl border border-[#73766A]/25 dark:border-[#404040] bg-white dark:bg-[#252525] focus:outline-none focus:border-[#9E6752] transition-colors text-[#2D4354] dark:text-[#e5e5e5] placeholder-[#73766A] dark:placeholder-[#a0a0a0]"
+                />
+                <button type="button" className="absolute right-4 top-1/2 -translate-y-1/2 text-[#73766A] dark:text-[#a0a0a0] hover:text-[#2D4354] dark:hover:text-[#e5e5e5]">
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  </svg>
+                </button>
+              </div>
+              <Link href="/forgot-password" className="text-sm text-[#9E6752] hover:underline mt-1 inline-block">Забыли пароль?</Link>
+            </div>
+
+            <button
+              type="submit"
+              className="w-full py-4 bg-[#9E6752] text-white font-semibold rounded-xl hover:bg-[#534145] transition-colors"
+            >
+              Войти
+            </button>
+          </form>
+
+          {/* Social */}
+          <p className="text-center text-[#73766A] dark:text-[#a0a0a0] text-sm my-5">Или войти через</p>
+          <SocialAuthIcons />
+
+          <p className="text-center text-[#73766A] dark:text-[#a0a0a0] mt-8">
+            Нет аккаунта?{" "}
+            <Link href="/register" className="text-[#9E6752] font-medium hover:underline">
+              Зарегистрироваться
+            </Link>
+          </p>
+
+          {/* Footer */}
+          <div className="mt-12 pt-8 border-t border-[#73766A]/10 dark:border-[#404040] flex flex-wrap items-center justify-between gap-4 text-sm text-[#73766A] dark:text-[#a0a0a0]">
+            <span>© ENTgo, 2025</span>
+            <div className="flex gap-6">
+              <Link href="/terms" className="hover:text-[#2D4354] dark:hover:text-[#e5e5e5]">Условия</Link>
+              <Link href="/privacy" className="hover:text-[#2D4354] dark:hover:text-[#e5e5e5]">Конфиденциальность</Link>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Right — Panel */}
+      <AuthPanel />
+    </div>
+  );
+}

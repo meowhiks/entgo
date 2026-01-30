@@ -1,0 +1,9 @@
+export { default as HeroSection } from "./hero-section";
+export { default as TestStructureSection } from "./test-structure-section";
+export { default as AnalyticsSection } from "./analytics-section";
+export { default as PricingSection } from "./pricing-section";
+export { default as StreakSection } from "./streak-section";
+export { default as SecuritySection } from "./security-section";
+export { default as FeaturesStrip } from "./features-strip";
+export { default as FinalCTA } from "./final-cta";
+export { default as Footer } from "./footer";
