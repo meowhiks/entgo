@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useTheme } from "@/contexts/theme-context";
+import { useAuth } from "@/contexts/auth-context";
 
 const menuItems = [
   { href: "/me/dashboard", label: "Обзор", icon: "grid" },
@@ -60,9 +61,26 @@ export default function MeLayout({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
-  const { resolvedTheme, toggleTheme } = useTheme();
+  const router = useRouter();
+  const { resolvedTheme, toggleTheme, mounted } = useTheme();
+  const { user, logout, isLoading } = useAuth();
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   const [isRightPanelOpen, setIsRightPanelOpen] = useState(true);
+
+  const handleLogout = async () => {
+    await logout();
+    router.push("/login");
+  };
+
+  const userInitials = user?.name
+    ?.split(" ")
+    .map((n) => n[0])
+    .join("")
+    .toUpperCase()
+    .slice(0, 2) || "U";
+
+  const currentStreak = user?.streak?.currentStreak || 0;
+  const maxStreak = user?.streak?.maxStreak || 0;
 
   return (
     <div className="min-h-screen bg-[#FFFAF5] dark:bg-[#1a1a1a] flex transition-colors">
@@ -184,14 +202,18 @@ export default function MeLayout({
                 className="p-2 rounded-lg hover:bg-[#FED7A5]/20 dark:hover:bg-[#404040] transition-colors"
                 aria-label="Toggle theme"
               >
-                {resolvedTheme === "dark" ? (
-                  <svg className="w-5 h-5 text-[#2D4354] dark:text-[#e5e5e5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-                  </svg>
+                {mounted ? (
+                  resolvedTheme === "dark" ? (
+                    <svg className="w-5 h-5 text-[#2D4354] dark:text-[#e5e5e5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                  ) : (
+                    <svg className="w-5 h-5 text-[#2D4354] dark:text-[#e5e5e5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg>
+                  )
                 ) : (
-                  <svg className="w-5 h-5 text-[#2D4354] dark:text-[#e5e5e5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-                  </svg>
+                  <div className="w-5 h-5" />
                 )}
               </button>
 
@@ -206,9 +228,13 @@ export default function MeLayout({
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
                 </svg>
               </button>
-              <button className="p-2 rounded-lg hover:bg-[#FED7A5]/20 dark:hover:bg-[#404040] transition-colors">
+              <button
+                onClick={handleLogout}
+                className="p-2 rounded-lg hover:bg-[#FED7A5]/20 dark:hover:bg-[#404040] transition-colors"
+                title="Выйти"
+              >
                 <div className="w-8 h-8 rounded-full bg-[#9E6752] flex items-center justify-center text-white font-semibold text-sm">
-                  U
+                  {userInitials}
                 </div>
               </button>
             </div>
@@ -250,14 +276,14 @@ export default function MeLayout({
               <div className="bg-white dark:bg-[#1f1f1f] border border-[#73766A]/10 dark:border-[#404040] rounded-xl p-4 mb-6 transition-colors">
                 <div className="flex items-center gap-3 mb-3">
                   <div className="w-12 h-12 rounded-full bg-[#73766A]/10 dark:bg-[#404040] border border-[#73766A]/20 dark:border-[#505050] flex items-center justify-center text-[#2D4354] dark:text-[#e5e5e5] font-semibold text-lg">
-                    U
+                    {userInitials}
                   </div>
                   <div>
-                    <div className="font-semibold text-[#2D4354] dark:text-[#e5e5e5]">Пользователь</div>
-                    <div className="text-sm text-[#73766A] dark:text-[#a0a0a0]">Студент</div>
+                    <div className="font-semibold text-[#2D4354] dark:text-[#e5e5e5]">{user?.name || "Пользователь"}</div>
+                    <div className="text-sm text-[#73766A] dark:text-[#a0a0a0]">{user?.isVip ? "VIP" : "Студент"}</div>
                   </div>
                 </div>
-                <div className="text-sm font-semibold text-[#2D4354] dark:text-[#e5e5e5]">0 Баллов</div>
+                <div className="text-sm font-semibold text-[#2D4354] dark:text-[#e5e5e5]">{maxStreak} Лучший рекорд</div>
               </div>
 
               {/* Stats */}
@@ -270,7 +296,7 @@ export default function MeLayout({
                   </div>
                   <div>
                     <div className="text-sm text-[#73766A] dark:text-[#a0a0a0]">Серия</div>
-                    <div className="font-semibold text-[#2D4354] dark:text-[#e5e5e5]">0 дней</div>
+                    <div className="font-semibold text-[#2D4354] dark:text-[#e5e5e5]">{currentStreak} дней</div>
                   </div>
                 </div>
 
