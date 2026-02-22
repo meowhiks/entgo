@@ -48,7 +48,7 @@ export default function SocialAuthIcons() {
           key={s.name}
           href={s.href}
           title={`Войти через ${s.name}`}
-          className="w-11 h-11 rounded-xl border border-[#73766A]/20 flex items-center justify-center text-[#2D4354] hover:border-[#9E6752]/40 hover:bg-[#FED7A5]/20 transition-colors"
+          className="w-11 h-11 rounded-xl border border-[#c0e0de] flex items-center justify-center text-black dark:text-white"
         >
           {s.icon}
         </a>

@@ -52,17 +52,17 @@ export default function RegisterPage() {
         <div className="w-full max-w-[400px] mx-auto">
           {/* Logo */}
           <Link href="/" className="inline-flex items-center gap-2 mb-10">
-            <div className="w-10 h-10 rounded-xl bg-[#9E6752] flex items-center justify-center">
-              <span className="text-white font-bold text-lg">E</span>
+            <div className="w-10 h-10 rounded-xl bg-[#9eb3c2] flex items-center justify-center">
+              <span className="text-black font-bold text-lg">E</span>
             </div>
             <span className="text-2xl font-bold">
-              <span className="text-[#2D4354] dark:text-[#e5e5e5]">ENT</span>
-              <span className="text-[#9E6752]">go</span>
+              <span className="text-black dark:text-white">ENT</span>
+              <span className="text-[#afcad0]">go</span>
             </span>
           </Link>
 
-          <h1 className="text-3xl font-bold text-[#2D4354] dark:text-[#e5e5e5] mb-2">Регистрация в ENTgo</h1>
-          <p className="text-[#73766A] dark:text-[#a0a0a0] mb-8">Создайте аккаунт и начните подготовку к ЕНТ</p>
+          <h1 className="text-3xl font-bold text-black dark:text-white mb-2">Регистрация в ENTgo</h1>
+          <p className="text-black/70 dark:text-white/70 mb-8">Создайте аккаунт и начните подготовку к ЕНТ</p>
 
           {error && (
             <div className="mb-4 p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg text-red-600 dark:text-red-400 text-sm">
@@ -73,9 +73,9 @@ export default function RegisterPage() {
           {/* Form */}
           <form className="space-y-5" onSubmit={handleSubmit}>
             <div>
-              <label className="block text-sm font-medium text-[#2D4354] dark:text-[#e5e5e5] mb-2">Имя *</label>
+              <label className="block text-sm font-medium text-black dark:text-white mb-2">Имя *</label>
               <div className="relative">
-                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[#73766A] dark:text-[#a0a0a0]">
+                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-black/60 dark:text-white/60">
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                   </svg>
@@ -86,15 +86,15 @@ export default function RegisterPage() {
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Введите имя"
                   required
-                  className="w-full pl-12 pr-4 py-3.5 rounded-xl border border-[#73766A]/25 dark:border-[#404040] bg-white dark:bg-[#252525] focus:outline-none focus:border-[#9E6752] transition-colors text-[#2D4354] dark:text-[#e5e5e5] placeholder-[#73766A] dark:placeholder-[#a0a0a0]"
+                  className="w-full pl-12 pr-4 py-3.5 rounded-xl border border-[#c0e0de] dark:border-[#3a4a4a] bg-white dark:bg-[#1a1a1a] focus:outline-none focus:border-[#afcad0] transition-colors text-black dark:text-white placeholder:opacity-60"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-[#2D4354] dark:text-[#e5e5e5] mb-2">Email *</label>
+              <label className="block text-sm font-medium text-black dark:text-white mb-2">Email *</label>
               <div className="relative">
-                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[#73766A] dark:text-[#a0a0a0]">
+                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-black/60 dark:text-white/60">
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                   </svg>
@@ -105,15 +105,15 @@ export default function RegisterPage() {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Введите email"
                   required
-                  className="w-full pl-12 pr-4 py-3.5 rounded-xl border border-[#73766A]/25 dark:border-[#404040] bg-white dark:bg-[#252525] focus:outline-none focus:border-[#9E6752] transition-colors text-[#2D4354] dark:text-[#e5e5e5] placeholder-[#73766A] dark:placeholder-[#a0a0a0]"
+                  className="w-full pl-12 pr-4 py-3.5 rounded-xl border border-[#c0e0de] dark:border-[#3a4a4a] bg-white dark:bg-[#1a1a1a] focus:outline-none focus:border-[#afcad0] transition-colors text-black dark:text-white placeholder:opacity-60"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-[#2D4354] dark:text-[#e5e5e5] mb-2">Пароль *</label>
+              <label className="block text-sm font-medium text-black dark:text-white mb-2">Пароль *</label>
               <div className="relative">
-                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[#73766A] dark:text-[#a0a0a0]">
+                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-black/60 dark:text-white/60">
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                   </svg>
@@ -124,12 +124,12 @@ export default function RegisterPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Минимум 8 символов"
                   required
-                  className="w-full pl-12 pr-12 py-3.5 rounded-xl border border-[#73766A]/25 dark:border-[#404040] bg-white dark:bg-[#252525] focus:outline-none focus:border-[#9E6752] transition-colors text-[#2D4354] dark:text-[#e5e5e5] placeholder-[#73766A] dark:placeholder-[#a0a0a0]"
+                  className="w-full pl-12 pr-12 py-3.5 rounded-xl border border-[#c0e0de] dark:border-[#3a4a4a] bg-white dark:bg-[#1a1a1a] focus:outline-none focus:border-[#afcad0] transition-colors text-black dark:text-white placeholder:opacity-60"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-[#73766A] dark:text-[#a0a0a0] hover:text-[#2D4354] dark:hover:text-[#e5e5e5]"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-black/60 dark:text-white/60 "
                 >
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     {showPassword ? (
@@ -146,9 +146,9 @@ export default function RegisterPage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-[#2D4354] dark:text-[#e5e5e5] mb-2">Подтвердите пароль *</label>
+              <label className="block text-sm font-medium text-black dark:text-white mb-2">Подтвердите пароль *</label>
               <div className="relative">
-                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[#73766A] dark:text-[#a0a0a0]">
+                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-black/60 dark:text-white/60">
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                   </svg>
@@ -159,7 +159,7 @@ export default function RegisterPage() {
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Повторите пароль"
                   required
-                  className="w-full pl-12 pr-4 py-3.5 rounded-xl border border-[#73766A]/25 dark:border-[#404040] bg-white dark:bg-[#252525] focus:outline-none focus:border-[#9E6752] transition-colors text-[#2D4354] dark:text-[#e5e5e5] placeholder-[#73766A] dark:placeholder-[#a0a0a0]"
+                  className="w-full pl-12 pr-4 py-3.5 rounded-xl border border-[#c0e0de] dark:border-[#3a4a4a] bg-white dark:bg-[#1a1a1a] focus:outline-none focus:border-[#afcad0] transition-colors text-black dark:text-white placeholder:opacity-60"
                 />
               </div>
             </div>
@@ -167,29 +167,29 @@ export default function RegisterPage() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full py-4 bg-[#9E6752] text-white font-semibold rounded-xl hover:bg-[#534145] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full py-4 bg-[#9eb3c2] text-black font-semibold rounded-xl disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isLoading ? "Регистрация..." : "Зарегистрироваться"}
             </button>
           </form>
 
           {/* Social */}
-          <p className="text-center text-[#73766A] dark:text-[#a0a0a0] text-sm my-5">Или зарегистрироваться через</p>
+          <p className="text-center text-black/60 dark:text-white/60 text-sm my-5">Или зарегистрироваться через</p>
           <SocialAuthIcons />
 
-          <p className="text-center text-[#73766A] dark:text-[#a0a0a0] mt-8">
+          <p className="text-center text-black/60 dark:text-white/60 mt-8">
             Уже есть аккаунт?{" "}
-            <Link href="/login" className="text-[#9E6752] font-medium hover:underline">
+            <Link href="/login" className="text-black dark:text-white font-medium">
               Войти
             </Link>
           </p>
 
           {/* Footer */}
-          <div className="mt-12 pt-8 border-t border-[#73766A]/10 dark:border-[#404040] flex flex-wrap items-center justify-between gap-4 text-sm text-[#73766A] dark:text-[#a0a0a0]">
+          <div className="mt-12 pt-8 border-t border-[#c0e0de] dark:border-[#3a4a4a] flex flex-wrap items-center justify-between gap-4 text-sm text-black/60 dark:text-white/60">
             <span>© ENTgo, 2025</span>
             <div className="flex gap-6">
-              <Link href="/terms" className="hover:text-[#2D4354] dark:hover:text-[#e5e5e5]">Условия</Link>
-              <Link href="/privacy" className="hover:text-[#2D4354] dark:hover:text-[#e5e5e5]">Конфиденциальность</Link>
+              <Link href="/terms" className="">Условия</Link>
+              <Link href="/privacy" className="">Конфиденциальность</Link>
             </div>
           </div>
         </div>

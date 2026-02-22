@@ -101,7 +101,7 @@ export default function TestsPage() {
   if (authLoading || isLoading) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#9E6752]"></div>
+        <div className="rounded-full h-12 w-12 bg-stone-300 dark:bg-stone-600 animate-pulse"></div>
       </div>
     );
   }
@@ -111,8 +111,8 @@ export default function TestsPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-[#2D4354] dark:text-[#e5e5e5] mb-2">Тесты ЕНТ</h1>
-          <p className="text-[#73766A] dark:text-[#a0a0a0]">Выберите тест для прохождения</p>
+          <h1 className="text-3xl font-bold text-black dark:text-white mb-2">Тесты ЕНТ</h1>
+          <p className="text-stone-600 dark:text-stone-400 text-sm">Выберите тест для прохождения</p>
         </div>
       </div>
 
@@ -124,8 +124,8 @@ export default function TestsPage() {
             onClick={() => setSelectedCategory(category.id)}
             className={`px-4 py-2 rounded-lg font-medium transition-colors ${
               selectedCategory === category.id
-                ? "bg-[#9E6752] text-white"
-                : "bg-white dark:bg-[#252525] text-[#2D4354] dark:text-[#e5e5e5] border border-[#73766A]/20 dark:border-[#404040] hover:bg-[#73766A]/5 dark:hover:bg-[#404040]"
+                ? "bg-stone-200 dark:bg-stone-700 text-black dark:text-white"
+                : "bg-stone-100 dark:bg-stone-800/50 text-black dark:text-white"
             }`}
           >
             {category.label}
@@ -141,17 +141,17 @@ export default function TestsPage() {
           return (
             <div
               key={test.id}
-              className="bg-white dark:bg-[#252525] rounded-xl border border-[#73766A]/10 dark:border-[#404040] shadow-sm overflow-hidden hover:shadow-md transition-all"
+              className="bg-stone-50 dark:bg-stone-900/30 rounded-xl overflow-hidden"
             >
               {/* Banner */}
-              <div className="h-32 bg-[#73766A]/5 dark:bg-[#404040] border-b border-[#73766A]/10 dark:border-[#505050] relative flex items-center justify-center">
-                <div className="text-center text-[#2D4354] dark:text-[#e5e5e5]">
-                  <div className="text-2xl font-bold mb-1">{test.totalQuestions}</div>
-                  <div className="text-sm text-[#73766A] dark:text-[#a0a0a0]">заданий</div>
+              <div className="h-28 bg-stone-100 dark:bg-stone-800 relative flex items-center justify-center">
+                <div className="text-center text-black dark:text-white">
+                  <div className="text-2xl font-bold mb-0.5">{test.totalQuestions}</div>
+                  <div className="text-xs text-stone-500 dark:text-stone-500">заданий</div>
                 </div>
                 {test.isFree && (
-                  <div className="absolute top-3 left-3">
-                    <span className="bg-[#73766A]/10 dark:bg-[#404040] text-[#73766A] dark:text-[#a0a0a0] text-xs font-semibold px-3 py-1 rounded-full">
+                  <div className="absolute top-2 left-2">
+                    <span className="text-xs font-medium text-stone-600 dark:text-stone-400 bg-stone-200 dark:bg-stone-700 px-2 py-0.5 rounded">
                       Бесплатно
                     </span>
                   </div>
@@ -159,24 +159,24 @@ export default function TestsPage() {
               </div>
 
               <div className="p-5">
-                <h3 className="font-semibold text-[#2D4354] dark:text-[#e5e5e5] mb-2 text-lg">{test.title}</h3>
-                <p className="text-sm text-[#73766A] dark:text-[#a0a0a0] mb-4 line-clamp-2">{test.description}</p>
+                <h3 className="font-semibold text-black dark:text-white mb-2 text-lg">{test.title}</h3>
+                <p className="text-sm text-stone-600 dark:text-stone-400 mb-4 line-clamp-2">{test.description}</p>
 
                 {/* Subjects */}
                 {subjects.length > 0 && (
                   <div className="mb-4">
-                    <div className="text-xs text-[#73766A] dark:text-[#a0a0a0] mb-2">Предметы:</div>
+                    <div className="text-xs text-stone-500 dark:text-stone-500 mb-2">Предметы:</div>
                     <div className="flex flex-wrap gap-1">
                       {subjects.slice(0, 3).map((subject, idx) => (
                         <span
                           key={idx}
-                          className="text-xs px-2 py-1 bg-[#73766A]/5 dark:bg-[#404040] text-[#2D4354] dark:text-[#e5e5e5] rounded border border-[#73766A]/10 dark:border-[#505050]"
+                          className="text-xs px-2 py-0.5 text-stone-600 dark:text-stone-400 rounded bg-stone-200 dark:bg-stone-700"
                         >
                           {subject}
                         </span>
                       ))}
                       {subjects.length > 3 && (
-                        <span className="text-xs px-2 py-1 bg-[#73766A]/5 dark:bg-[#404040] text-[#2D4354] dark:text-[#e5e5e5] rounded border border-[#73766A]/10 dark:border-[#505050]">
+                        <span className="text-xs px-2 py-0.5 text-stone-600 dark:text-stone-400 rounded bg-stone-200 dark:bg-stone-700">
                           +{subjects.length - 3}
                         </span>
                       )}
@@ -185,7 +185,7 @@ export default function TestsPage() {
                 )}
 
                 {/* Info */}
-                <div className="flex items-center justify-between mb-4 text-sm text-[#73766A] dark:text-[#a0a0a0]">
+                <div className="flex items-center justify-between mb-4 text-sm text-stone-600 dark:text-stone-400">
                   <div className="flex items-center gap-1">
                     <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
                       <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.31-8.86c-1.77-.45-2.34-.94-2.34-1.67 0-.84.79-1.43 2.1-1.43 1.38 0 1.9.66 1.94 1.64h1.71c-.05-1.34-.87-2.57-2.49-2.97V5H10.9v1.69c-1.51.32-2.72 1.3-2.72 2.81 0 1.79 1.49 2.69 3.66 3.21 1.95.46 2.34 1.15 2.34 1.87 0 .53-.39 1.39-2.1 1.39-1.6 0-2.23-.72-2.32-1.64H8.04c.1 1.7 1.36 2.66 2.86 2.97V19h2.34v-1.67c1.52-.29 2.72-1.16 2.73-2.77-.01-2.2-1.9-2.96-3.66-3.42z" />
@@ -193,7 +193,7 @@ export default function TestsPage() {
                     <span>{test.timeMinutes} мин</span>
                   </div>
                   <div className="text-sm">
-                    <span className="font-semibold text-[#2D4354] dark:text-[#e5e5e5]">{test.rating.toFixed(1)}</span>
+                    <span className="font-semibold text-black dark:text-white">{test.rating.toFixed(1)}</span>
                     <span className="text-xs"> ({test.reviewCount})</span>
                   </div>
                 </div>
@@ -202,7 +202,7 @@ export default function TestsPage() {
                 {test.isPurchased ? (
                   <button
                     onClick={() => handleStart(test.id)}
-                    className="w-full py-3 rounded-lg font-semibold text-white bg-[#9E6752] hover:bg-[#534145] transition-colors"
+                    className="w-full py-2.5 rounded-lg font-medium bg-stone-300 dark:bg-stone-600 text-black dark:text-white"
                   >
                     Начать тест
                   </button>
@@ -210,7 +210,7 @@ export default function TestsPage() {
                   <button
                     onClick={() => handlePurchase(test.id)}
                     disabled={purchasing === test.id}
-                    className="w-full py-3 rounded-lg font-semibold text-white bg-[#9E6752] hover:bg-[#534145] transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
+                    className="w-full py-2.5 rounded-lg font-medium bg-stone-300 dark:bg-stone-600 text-black dark:text-white flex items-center justify-center gap-2 disabled:opacity-50"
                   >
                     {purchasing === test.id ? (
                       "Покупка..."
@@ -232,7 +232,7 @@ export default function TestsPage() {
 
       {filteredTests.length === 0 && (
         <div className="text-center py-12">
-          <p className="text-[#73766A] dark:text-[#a0a0a0]">Тесты не найдены</p>
+          <p className="text-stone-600 dark:text-stone-400">Тесты не найдены</p>
         </div>
       )}
     </div>

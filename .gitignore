@@ -50,3 +50,30 @@ src/generated/prisma
 
 # uploads
 backend/uploads/
+
+# backend (build, logs, local)
+backend/scripts/
+backend/prisma/migrations/
+backend/*.*
+backend/build/
+backend/dist/
+backend/.env
+backend/node_modules/
+backend/*.log
+backend/prisma/*.db
+backend/prisma/*.db-journal
+
+# IDE / editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+Thumbs.db
+ehthumbs.db
+
+# Cursor / agent
+.cursor/
+agent-transcripts/

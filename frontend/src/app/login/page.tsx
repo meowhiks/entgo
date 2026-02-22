@@ -20,15 +20,12 @@ export default function LoginPage() {
     e.preventDefault();
     setError("");
     setIsLoading(true);
-
     const result = await login(email, password);
-
     if (result.success) {
       router.push("/me/dashboard");
     } else {
       setError(result.error || "Ошибка входа");
     }
-
     setIsLoading(false);
   };
 
@@ -39,17 +36,17 @@ export default function LoginPage() {
         <div className="w-full max-w-[400px] mx-auto">
           {/* Logo */}
           <Link href="/" className="inline-flex items-center gap-2 mb-10">
-            <div className="w-10 h-10 rounded-xl bg-[#9E6752] flex items-center justify-center">
-              <span className="text-white font-bold text-lg">E</span>
+            <div className="w-10 h-10 rounded-xl bg-[#9eb3c2] flex items-center justify-center">
+              <span className="text-black font-bold text-lg">E</span>
             </div>
             <span className="text-2xl font-bold">
-              <span className="text-[#2D4354] dark:text-[#e5e5e5]">ENT</span>
-              <span className="text-[#9E6752]">go</span>
+              <span className="text-black dark:text-white">ENT</span>
+              <span className="text-[#afcad0]">go</span>
             </span>
           </Link>
 
-          <h1 className="text-3xl font-bold text-[#2D4354] dark:text-[#e5e5e5] mb-2">Добро пожаловать в ENTgo</h1>
-          <p className="text-[#73766A] dark:text-[#a0a0a0] mb-8">Войдите в аккаунт, чтобы продолжить подготовку к ЕНТ</p>
+          <h1 className="text-3xl font-bold text-black dark:text-white mb-2">Добро пожаловать в ENTgo</h1>
+          <p className="text-black/70 dark:text-white/70 mb-8">Войдите в аккаунт, чтобы продолжить подготовку к ЕНТ</p>
 
           {error && (
             <div className="mb-4 p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg text-red-600 dark:text-red-400 text-sm">
@@ -60,9 +57,9 @@ export default function LoginPage() {
           {/* Form */}
           <form className="space-y-5" onSubmit={handleSubmit}>
             <div>
-              <label className="block text-sm font-medium text-[#2D4354] dark:text-[#e5e5e5] mb-2">Email *</label>
+              <label className="block text-sm font-medium text-black dark:text-white mb-2">Email *</label>
               <div className="relative">
-                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[#73766A] dark:text-[#a0a0a0]">
+                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-black/60 dark:text-white/60">
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                   </svg>
@@ -73,15 +70,15 @@ export default function LoginPage() {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Введите email"
                   required
-                  className="w-full pl-12 pr-4 py-3.5 rounded-xl border border-[#73766A]/25 dark:border-[#404040] bg-white dark:bg-[#252525] focus:outline-none focus:border-[#9E6752] transition-colors text-[#2D4354] dark:text-[#e5e5e5] placeholder-[#73766A] dark:placeholder-[#a0a0a0]"
+                  className="w-full pl-12 pr-4 py-3.5 rounded-xl border border-[#c0e0de] dark:border-[#3a4a4a] bg-white dark:bg-[#1a1a1a] focus:outline-none focus:border-[#afcad0] text-black dark:text-white placeholder:opacity-60"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-[#2D4354] dark:text-[#e5e5e5] mb-2">Пароль *</label>
+              <label className="block text-sm font-medium text-black dark:text-white mb-2">Пароль *</label>
               <div className="relative">
-                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[#73766A] dark:text-[#a0a0a0]">
+                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-black/60 dark:text-white/60">
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                   </svg>
@@ -92,12 +89,12 @@ export default function LoginPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Введите пароль"
                   required
-                  className="w-full pl-12 pr-12 py-3.5 rounded-xl border border-[#73766A]/25 dark:border-[#404040] bg-white dark:bg-[#252525] focus:outline-none focus:border-[#9E6752] transition-colors text-[#2D4354] dark:text-[#e5e5e5] placeholder-[#73766A] dark:placeholder-[#a0a0a0]"
+                  className="w-full pl-12 pr-12 py-3.5 rounded-xl border border-[#c0e0de] dark:border-[#3a4a4a] bg-white dark:bg-[#1a1a1a] focus:outline-none focus:border-[#afcad0] text-black dark:text-white placeholder:opacity-60"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-[#73766A] dark:text-[#a0a0a0] hover:text-[#2D4354] dark:hover:text-[#e5e5e5]"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-black/60 dark:text-white/60"
                 >
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     {showPassword ? (
@@ -111,40 +108,36 @@ export default function LoginPage() {
                   </svg>
                 </button>
               </div>
-              <Link href="/forgot-password" className="text-sm text-[#9E6752] hover:underline mt-1 inline-block">Забыли пароль?</Link>
+              <Link href="/forgot-password" className="text-sm text-black dark:text-white mt-1 inline-block">Забыли пароль?</Link>
             </div>
 
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full py-4 bg-[#9E6752] text-white font-semibold rounded-xl hover:bg-[#534145] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full py-4 bg-[#9eb3c2] text-black font-semibold rounded-xl disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isLoading ? "Вход..." : "Войти"}
             </button>
           </form>
 
-          {/* Demo credentials hint */}
-          <div className="mt-4 p-3 bg-[#FED7A5]/20 dark:bg-[#404040] rounded-lg text-sm text-[#73766A] dark:text-[#a0a0a0]">
+          <div className="mt-4 p-3 bg-[#afcad0] rounded-lg text-sm text-black dark:text-white">
             <strong>Демо аккаунт:</strong> demo@entgo.kz / demo123456
           </div>
 
-          {/* Social */}
-          <p className="text-center text-[#73766A] dark:text-[#a0a0a0] text-sm my-5">Или войти через</p>
+          <p className="text-center text-black/70 dark:text-white/70 text-sm my-5">Или войти через</p>
           <SocialAuthIcons />
-
-          <p className="text-center text-[#73766A] dark:text-[#a0a0a0] mt-8">
+          <p className="text-center text-black/70 dark:text-white/70 mt-8">
             Нет аккаунта?{" "}
-            <Link href="/register" className="text-[#9E6752] font-medium hover:underline">
+            <Link href="/register" className="text-black dark:text-white font-medium">
               Зарегистрироваться
             </Link>
           </p>
 
-          {/* Footer */}
-          <div className="mt-12 pt-8 border-t border-[#73766A]/10 dark:border-[#404040] flex flex-wrap items-center justify-between gap-4 text-sm text-[#73766A] dark:text-[#a0a0a0]">
+          <div className="mt-12 pt-8 border-t border-[#c0e0de] dark:border-[#3a4a4a] flex flex-wrap items-center justify-between gap-4 text-sm text-black/70 dark:text-white/70">
             <span>© ENTgo, 2025</span>
             <div className="flex gap-6">
-              <Link href="/terms" className="hover:text-[#2D4354] dark:hover:text-[#e5e5e5]">Условия</Link>
-              <Link href="/privacy" className="hover:text-[#2D4354] dark:hover:text-[#e5e5e5]">Конфиденциальность</Link>
+              <Link href="/terms" className="text-black dark:text-white">Условия</Link>
+              <Link href="/privacy" className="text-black dark:text-white">Конфиденциальность</Link>
             </div>
           </div>
         </div>

@@ -11,7 +11,7 @@ import Footer from "@/components/sections/footer";
 
 export default function Home() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFFAF5] dark:bg-[#1a1a1a] transition-colors">
+    <div className="min-h-screen flex flex-col bg-white dark:bg-[#1a1a1a]">
       <Header />
       <HeroSection />
       <TestStructureSection />

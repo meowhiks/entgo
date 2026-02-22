@@ -1,20 +1,25 @@
+// dashboard.tsx
 "use client";
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/contexts/auth-context";
+import { 
+  Flame, 
+  Target, 
+  Play, 
+  Clock, 
+  CheckCircle2, 
+  Lock,
+  ArrowRight,
+  TrendingUp,
+  Award,
+  Calendar
+} from "lucide-react";
 
 interface StreakData {
-  streak: {
-    current: number;
-    max: number;
-    level: string;
-  };
-  today: {
-    completed: boolean;
-    questionsAnswered: number;
-    maxQuestions: number;
-  };
+  streak: { current: number; max: number; level: string };
+  today: { completed: boolean; questionsAnswered: number; maxQuestions: number };
   isVip: boolean;
 }
 
@@ -26,6 +31,7 @@ interface Test {
   timeMinutes: number;
   isFree: boolean;
   isPurchased: boolean;
+  subject?: string;
 }
 
 export default function DashboardPage() {
@@ -40,29 +46,18 @@ export default function DashboardPage() {
       router.push("/login");
       return;
     }
-
-    if (user) {
-      fetchData();
-    }
+    if (user) fetchData();
   }, [user, authLoading, router]);
 
   const fetchData = async () => {
     try {
       const [streakRes, testsRes] = await Promise.all([
-        fetch("/api/streak"),
-        fetch("/api/tests?limit=3"),
+        fetch("/api/streak", { credentials: "include" }),
+        fetch("/api/tests?limit=4", { credentials: "include" }),
       ]);
-
-      const streakJson = await streakRes.json();
-      const testsJson = await testsRes.json();
-
-      if (streakJson.success) {
-        setStreakData(streakJson.data);
-      }
-
-      if (testsJson.success) {
-        setTests(testsJson.data.tests.slice(0, 3));
-      }
+      const [streakJson, testsJson] = await Promise.all([streakRes.json(), testsRes.json()]);
+      if (streakJson.success) setStreakData(streakJson.data);
+      if (testsJson.success) setTests(testsJson.data?.tests || []);
     } catch (error) {
       console.error("Failed to fetch data:", error);
     } finally {
@@ -70,177 +65,230 @@ export default function DashboardPage() {
     }
   };
 
-  const handleStartStreak = () => {
-    router.push("/me/streak");
-  };
-
-  const handleStartTest = (testId: string) => {
-    router.push(`/me/test/${testId}`);
-  };
-
   if (authLoading || isLoading) {
     return (
-      <div className="flex items-center justify-center min-h-[400px]">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#9E6752]"></div>
+      <div className="flex items-center justify-center h-96">
+        <div className="w-8 h-8 rounded-full bg-stone-300 dark:bg-stone-600 animate-pulse" />
       </div>
     );
   }
 
-  const currentStreak = streakData?.streak.current || 0;
-  const maxStreak = streakData?.streak.max || 0;
-  const streakLevel = streakData?.streak.level || "Новичок";
-  const todayQuestions = streakData?.today.questionsAnswered || 0;
-  const maxQuestions = streakData?.today.maxQuestions || 10;
-  const todayCompleted = streakData?.today.completed || false;
+  const todayProgress = ((streakData?.today.questionsAnswered || 0) / (streakData?.today.maxQuestions || 10)) * 100;
 
   return (
-    <div className="space-y-6">
-      {/* Daily Streak Banner */}
-      <div className="bg-white dark:bg-[#252525] rounded-xl border border-[#73766A]/10 dark:border-[#404040] shadow-sm p-6 transition-colors">
-        <div className="flex items-center justify-between mb-6">
+    <div className="max-w-5xl pb-8">
+      {/* Welcome */}
+      <section className="pb-8">
+        <div className="flex items-end justify-between">
           <div>
-            <div className="text-sm text-[#73766A] dark:text-[#a0a0a0] mb-1">Ежедневная серия</div>
-            <div className="text-4xl font-bold text-[#2D4354] dark:text-[#e5e5e5]">{currentStreak}</div>
-            <div className="text-sm text-[#73766A] dark:text-[#a0a0a0]">дней подряд</div>
+            <h1 className="text-2xl font-bold text-black dark:text-white mb-1">
+              С возвращением, {user?.name?.split(" ")[0] || "Ученик"}
+            </h1>
+            <p className="text-stone-600 dark:text-stone-400 text-sm">
+              Готовы продолжить подготовку к ЕНТ?
+            </p>
           </div>
-          <div className="text-right">
-            <div className="text-sm text-[#73766A] dark:text-[#a0a0a0] mb-1">Уровень</div>
-            <div className="text-2xl font-bold text-[#2D4354] dark:text-[#e5e5e5]">{streakLevel}</div>
-            <div className="text-sm text-[#73766A] dark:text-[#a0a0a0]">Лучший: {maxStreak} дней</div>
+          <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-stone-100 dark:bg-stone-800/50 text-stone-600 dark:text-stone-400 text-sm">
+            <Calendar className="w-4 h-4" />
+            <span>22 февраля 2026</span>
           </div>
         </div>
-        <div className="flex items-center gap-3 mb-6">
-          <div className="flex-1 bg-[#73766A]/10 rounded-full h-2">
+      </section>
+
+      <div className="h-px bg-stone-200 dark:bg-stone-700 my-0" aria-hidden />
+
+      {/* Daily Streak Card */}
+      <section className="py-8">
+      <div className="rounded-2xl p-6 bg-stone-50 dark:bg-stone-900/30">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-6">
+          <div className="flex items-center gap-4">
+            <div className="w-14 h-14 rounded-xl bg-stone-200 dark:bg-stone-700 flex items-center justify-center text-black dark:text-white">
+              <Flame className="w-7 h-7" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2 mb-1">
+                <span className="text-2xl font-bold text-black dark:text-white">
+                  {streakData?.streak.current || 0}
+                </span>
+                <span className="text-stone-600 dark:text-stone-400 text-sm">дней подряд</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm text-stone-500 dark:text-stone-500">
+                <Award className="w-4 h-4" />
+                <span>{streakData?.streak.level || "Новичок"}</span>
+              </div>
+            </div>
+          </div>
+          <div className="flex items-center gap-4">
+            <div className="text-right">
+              <div className="text-xs text-stone-500 dark:text-stone-500 mb-0.5">Лучший результат</div>
+              <div className="text-lg font-semibold text-black dark:text-white">{streakData?.streak.max || 0} дней</div>
+            </div>
+            <div className="w-px h-10 bg-stone-300 dark:bg-stone-600" />
+            <div className="text-right">
+              <div className="text-xs text-stone-500 dark:text-stone-500 mb-0.5">Статус</div>
+              <div className="text-sm font-medium text-black dark:text-white">
+                {streakData?.isVip ? "Premium" : "Free"}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Progress */}
+        <div className="rounded-xl p-4 bg-stone-100 dark:bg-stone-800/50">
+          <div className="flex items-center justify-between mb-3">
+            <div className="flex items-center gap-2">
+              <Target className="w-5 h-5 text-stone-600 dark:text-stone-400" />
+              <span className="font-medium text-black dark:text-white text-sm">Цель дня</span>
+            </div>
+            <span className="text-xs text-stone-500 dark:text-stone-500">
+              {streakData?.today.questionsAnswered || 0} / {streakData?.today.maxQuestions || 10} вопросов
+            </span>
+          </div>
+          <div className="h-2 bg-stone-200 dark:bg-stone-700 rounded-full overflow-hidden mb-4">
             <div
-              className="bg-[#9E6752] h-2 rounded-full transition-all"
-              style={{ width: `${Math.min((currentStreak / 15) * 100, 100)}%` }}
-            ></div>
+              className="h-full bg-stone-400 dark:bg-stone-500 rounded-full"
+              style={{ width: `${todayProgress}%` }}
+            />
           </div>
           <button
-            onClick={handleStartStreak}
-            disabled={todayCompleted}
-            className="px-6 py-2 bg-[#9E6752] text-white font-semibold rounded-lg hover:bg-[#534145] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            onClick={() => router.push("/me/streak")}
+            disabled={streakData?.today.completed}
+            className={`w-full py-2.5 rounded-lg text-sm font-medium flex items-center justify-center gap-2 ${
+              streakData?.today.completed
+                ? "bg-stone-200 dark:bg-stone-700 text-stone-500 dark:text-stone-500 cursor-default"
+                : "bg-stone-300 dark:bg-stone-600 text-black dark:text-white"
+            }`}
           >
-            {todayCompleted ? "Выполнено" : "Начать streak"}
+            {streakData?.today.completed ? (
+              <>
+                <CheckCircle2 className="w-4 h-4" />
+                Выполнено на сегодня
+              </>
+            ) : (
+              <>
+                <Play className="w-4 h-4 fill-current" />
+                Продолжить серию
+              </>
+            )}
           </button>
         </div>
-        <div className="grid grid-cols-3 gap-4 text-center pt-6 border-t border-[#73766A]/10 dark:border-[#404040]">
-          <div>
-            <div className="text-2xl font-bold text-[#2D4354] dark:text-[#e5e5e5] mb-1">
-              {todayQuestions}/{maxQuestions}
+      </div>
+      </section>
+
+      <div className="h-px bg-stone-200 dark:bg-stone-700 my-0" aria-hidden />
+
+      {/* Main Actions Grid */}
+      <section className="py-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div
+          className="rounded-2xl p-5 bg-stone-50 dark:bg-stone-900/30 cursor-pointer hover:bg-stone-100 dark:hover:bg-stone-800/50 transition-colors"
+          onClick={() => router.push("/me/streak")}
+        >
+          <div className="flex items-start justify-between mb-3">
+            <div className="w-11 h-11 rounded-lg bg-stone-200 dark:bg-stone-700 flex items-center justify-center">
+              <TrendingUp className="w-5 h-5 text-black dark:text-white" />
             </div>
-            <div className="text-sm text-[#73766A] dark:text-[#a0a0a0]">Вопросов сегодня</div>
+            <ArrowRight className="w-5 h-5 text-stone-400 dark:text-stone-500" />
           </div>
-          <div>
-            <div className="text-2xl font-bold text-[#2D4354] dark:text-[#e5e5e5] mb-1">
-              {todayCompleted ? "100%" : "0%"}
-            </div>
-            <div className="text-sm text-[#73766A] dark:text-[#a0a0a0]">Правильных ответов</div>
+          <h3 className="text-lg font-semibold text-black dark:text-white mb-1">Ежедневная практика</h3>
+          <p className="text-sm text-stone-600 dark:text-stone-400 mb-3">Поддержите серию</p>
+          <div className="text-xs text-stone-500 dark:text-stone-500">
+            {streakData?.today.questionsAnswered || 0} из {streakData?.today.maxQuestions || 10} выполнено
           </div>
-          <div>
-            <div className="text-2xl font-bold text-[#2D4354] dark:text-[#e5e5e5] mb-1">
-              {streakData?.isVip ? "VIP" : "Free"}
+        </div>
+
+        <div
+          className="rounded-2xl p-5 bg-stone-50 dark:bg-stone-900/30 cursor-pointer hover:bg-stone-100 dark:hover:bg-stone-800/50 transition-colors"
+          onClick={() => router.push("/me/tests")}
+        >
+          <div className="flex items-start justify-between mb-3">
+            <div className="w-11 h-11 rounded-lg bg-stone-200 dark:bg-stone-700 flex items-center justify-center">
+              <Award className="w-5 h-5 text-black dark:text-white" />
             </div>
-            <div className="text-sm text-[#73766A] dark:text-[#a0a0a0]">Статус</div>
+            <ArrowRight className="w-5 h-5 text-stone-400 dark:text-stone-500" />
+          </div>
+          <h3 className="text-lg font-semibold text-black dark:text-white mb-1">Пробный вариант</h3>
+          <p className="text-sm text-stone-600 dark:text-stone-400 mb-3">Полноценный тест на 120 вопросов</p>
+          <div className="text-xs text-stone-500 dark:text-stone-500 flex items-center gap-1">
+            <Clock className="w-3.5 h-3.5" />
+            240 минут
           </div>
         </div>
       </div>
-
-      {/* Continue Learning Section */}
-      <section>
-        <h2 className="text-2xl font-bold text-[#2D4354] dark:text-[#e5e5e5] mb-4">Продолжить обучение</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="bg-white dark:bg-[#252525] rounded-xl border border-[#73766A]/10 dark:border-[#404040] shadow-sm overflow-hidden transition-colors">
-            <div className="h-24 bg-[#73766A]/5 dark:bg-[#404040] flex items-center justify-center border-b border-[#73766A]/10 dark:border-[#505050]">
-              <div className="text-[#2D4354] dark:text-[#e5e5e5] text-center">
-                <div className="text-3xl font-bold">120</div>
-                <div className="text-sm text-[#73766A] dark:text-[#a0a0a0]">заданий</div>
-              </div>
-            </div>
-            <div className="p-6">
-              <div className="text-xs font-semibold text-[#73766A] dark:text-[#a0a0a0] uppercase mb-1">Тест</div>
-              <h3 className="font-semibold text-[#2D4354] dark:text-[#e5e5e5] mb-3 text-lg">Пробный вариант ЕНТ</h3>
-              <div className="flex items-center gap-2 text-sm text-[#73766A] dark:text-[#a0a0a0] mb-3">
-                <span>Бесплатный тест</span>
-              </div>
-              <div className="w-full bg-[#FED7A5]/20 dark:bg-[#404040] rounded-full h-2 mb-4">
-                <div className="bg-[#9E6752] h-2 rounded-full" style={{ width: "0%" }}></div>
-              </div>
-              <button
-                onClick={() => handleStartTest(tests[0]?.id || "")}
-                className="w-full py-3 rounded-lg font-semibold text-white bg-[#9E6752] hover:bg-[#534145] transition-colors"
-              >
-                Начать тест
-              </button>
-            </div>
-          </div>
-
-          <div className="bg-white dark:bg-[#252525] rounded-xl border border-[#73766A]/10 dark:border-[#404040] shadow-sm overflow-hidden transition-colors">
-            <div className="h-24 bg-[#73766A]/5 dark:bg-[#404040] flex items-center justify-center border-b border-[#73766A]/10 dark:border-[#505050]">
-              <div className="text-[#2D4354] dark:text-[#e5e5e5] text-center">
-                <div className="text-3xl font-bold">{maxQuestions}</div>
-                <div className="text-sm text-[#73766A] dark:text-[#a0a0a0]">вопросов</div>
-              </div>
-            </div>
-            <div className="p-6">
-              <div className="text-xs font-semibold text-[#73766A] dark:text-[#a0a0a0] uppercase mb-1">Streak</div>
-              <h3 className="font-semibold text-[#2D4354] dark:text-[#e5e5e5] mb-3 text-lg">Ежедневная практика</h3>
-              <div className="flex items-center gap-2 text-sm text-[#73766A] dark:text-[#a0a0a0] mb-3">
-                <span>{todayQuestions}/{maxQuestions} вопросов выполнено</span>
-              </div>
-              <div className="w-full bg-[#FED7A5]/20 dark:bg-[#404040] rounded-full h-2 mb-4">
-                <div
-                  className="bg-[#9E6752] h-2 rounded-full"
-                  style={{ width: `${(todayQuestions / maxQuestions) * 100}%` }}
-                ></div>
-              </div>
-              <button
-                onClick={handleStartStreak}
-                disabled={todayCompleted}
-                className="w-full py-3 rounded-lg font-semibold text-white bg-[#9E6752] hover:bg-[#534145] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                {todayCompleted ? "Выполнено" : "Начать streak"}
-              </button>
-            </div>
-          </div>
-        </div>
       </section>
 
-      {/* Recommended Courses Section */}
-      <section>
-        <h2 className="text-2xl font-bold text-[#2D4354] dark:text-[#e5e5e5] mb-4">Рекомендуемые варианты</h2>
+      <div className="h-px bg-stone-200 dark:bg-stone-700 my-0" aria-hidden />
+
+      {/* Recommended Tests */}
+      <section className="py-8">
+      <div>
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-base font-semibold text-black dark:text-white">Рекомендуемые варианты</h2>
+          <button
+            onClick={() => router.push("/me/tests")}
+            className="text-sm text-stone-600 dark:text-stone-400 font-medium flex items-center gap-1"
+          >
+            Все тесты
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        </div>
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {tests.map((test, i) => (
-            <div key={test.id} className="bg-white dark:bg-[#252525] rounded-xl border border-[#73766A]/10 dark:border-[#404040] shadow-sm overflow-hidden hover:shadow-md transition-all">
-              <div className="h-32 bg-[#73766A]/5 dark:bg-[#404040] flex items-center justify-center border-b border-[#73766A]/10 dark:border-[#505050]">
-                <div className="text-[#2D4354] dark:text-[#e5e5e5] text-center">
-                  <div className="text-3xl font-bold mb-1">{test.totalQuestions}</div>
-                  <div className="text-sm text-[#73766A] dark:text-[#a0a0a0]">заданий</div>
-                </div>
+          {tests.map((test) => (
+            <div
+              key={test.id}
+              onClick={() => router.push(`/me/test/${test.id}`)}
+              className="rounded-2xl p-5 bg-stone-50 dark:bg-stone-900/30 cursor-pointer hover:bg-stone-100 dark:hover:bg-stone-800/50 transition-colors"
+            >
+              <div className="flex items-start justify-between mb-3">
+                <span className="text-xs font-medium text-stone-500 dark:text-stone-500 bg-stone-200 dark:bg-stone-700 px-2 py-1 rounded">
+                  {test.isFree ? "Бесплатно" : "Premium"}
+                </span>
+                {!test.isFree && !test.isPurchased && <Lock className="w-4 h-4 text-stone-400" />}
               </div>
-              <div className="p-4">
-                <div className="flex items-center justify-between mb-2">
-                  <h3 className="font-semibold text-[#2D4354] dark:text-[#e5e5e5]">{test.title}</h3>
-                  <span className="bg-[#73766A]/10 dark:bg-[#404040] text-[#73766A] dark:text-[#a0a0a0] text-xs px-2 py-1 rounded">
-                    {test.isFree ? "Бесплатно" : "Платный"}
-                  </span>
-                </div>
-                <div className="flex items-center gap-2 text-sm text-[#73766A] dark:text-[#a0a0a0] mb-3">
-                  <span>{test.timeMinutes} минут</span>
-                  <span>•</span>
-                  <span>5 предметов</span>
-                </div>
-                <button
-                  onClick={() => handleStartTest(test.id)}
-                  className="w-full py-2 rounded-lg font-semibold text-white bg-[#9E6752] hover:bg-[#534145] transition-colors"
-                >
-                  {test.isPurchased ? "Начать" : "Подробнее"} →
-                </button>
+              <h3 className="font-semibold text-black dark:text-white mb-2">{test.title}</h3>
+              <p className="text-sm text-stone-600 dark:text-stone-400 mb-4 line-clamp-2">{test.description}</p>
+              <div className="flex items-center gap-4 text-xs text-stone-500 dark:text-stone-500 mb-4">
+                <span className="flex items-center gap-1">
+                  <Target className="w-3.5 h-3.5" />
+                  {test.totalQuestions} вопросов
+                </span>
+                <span className="flex items-center gap-1">
+                  <Clock className="w-3.5 h-3.5" />
+                  {test.timeMinutes} мин
+                </span>
               </div>
+              <button
+                className={`w-full py-2 rounded-lg text-sm font-medium ${
+                  test.isPurchased || test.isFree
+                    ? "bg-stone-300 dark:bg-stone-600 text-black dark:text-white"
+                    : "bg-stone-200 dark:bg-stone-700 text-stone-600 dark:text-stone-400"
+                }`}
+              >
+                {test.isPurchased ? "Продолжить" : test.isFree ? "Начать" : "Купить"}
+              </button>
             </div>
           ))}
         </div>
+      </div>
       </section>
+
+      {!streakData?.isVip && (
+        <>
+          <div className="h-px bg-stone-200 dark:bg-stone-700 my-0" aria-hidden />
+          <section className="py-8">
+          <div className="rounded-2xl p-5 bg-stone-50 dark:bg-stone-900/30 flex items-center justify-between">
+            <div>
+              <h3 className="font-semibold text-black dark:text-white mb-0.5">Premium</h3>
+              <p className="text-sm text-stone-600 dark:text-stone-400 mb-3">Все тесты и аналитика</p>
+              <button className="px-4 py-2 rounded-lg bg-stone-300 dark:bg-stone-600 text-black dark:text-white text-sm font-medium">
+                Узнать больше
+              </button>
+            </div>
+          </div>
+          </section>
+        </>
+      )}
     </div>
   );
 }

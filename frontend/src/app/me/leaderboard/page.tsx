@@ -64,16 +64,14 @@ export default function LeaderboardPage() {
   };
 
   const getRankColor = (rank: number) => {
-    if (rank === 1) return "bg-[#73766A]/5 dark:bg-[#404040] border-[#73766A]/20 dark:border-[#505050]";
-    if (rank === 2) return "bg-[#73766A]/5 dark:bg-[#404040] border-[#73766A]/20 dark:border-[#505050]";
-    if (rank === 3) return "bg-[#73766A]/5 dark:bg-[#404040] border-[#73766A]/20 dark:border-[#505050]";
-    return "bg-white dark:bg-[#1f1f1f] border-[#73766A]/10 dark:border-[#404040]";
+    if (rank <= 3) return "bg-stone-100 dark:bg-stone-800";
+    return "bg-white dark:bg-[#111]";
   };
 
   if (authLoading || isLoading) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#9E6752]"></div>
+        <div className="rounded-full h-12 w-12 bg-stone-300 dark:bg-stone-600 animate-pulse"></div>
       </div>
     );
   }
@@ -82,8 +80,8 @@ export default function LeaderboardPage() {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-3xl font-bold text-[#2D4354] dark:text-[#e5e5e5] mb-2">Рейтинг</h1>
-        <p className="text-[#73766A] dark:text-[#a0a0a0]">Топ пользователей по результатам ЕНТ</p>
+        <h1 className="text-3xl font-bold text-black dark:text-white mb-2">Рейтинг</h1>
+        <p className="text-stone-600 dark:text-stone-400">Топ пользователей по результатам ЕНТ</p>
       </div>
 
       {/* Types */}
@@ -92,10 +90,10 @@ export default function LeaderboardPage() {
           <button
             key={type.id}
             onClick={() => setSelectedType(type.id)}
-            className={`px-4 py-2 rounded-lg font-medium transition-colors ${
+            className={`px-4 py-2 rounded-lg font-medium ${
               selectedType === type.id
-                ? "bg-[#9E6752] text-white"
-                : "bg-white dark:bg-[#252525] text-[#2D4354] dark:text-[#e5e5e5] border border-[#73766A]/20 dark:border-[#404040] hover:bg-[#73766A]/5 dark:hover:bg-[#404040]"
+                ? "bg-stone-200 dark:bg-stone-700 text-black dark:text-white"
+                : "bg-stone-100 dark:bg-stone-800/50 text-black dark:text-white"
             }`}
           >
             {type.label}
@@ -105,39 +103,39 @@ export default function LeaderboardPage() {
 
       {/* Current User Card */}
       {currentUser && (
-        <div className="bg-white dark:bg-[#252525] rounded-xl border-2 border-[#73766A]/20 dark:border-[#404040] p-5 transition-colors">
+        <div className="bg-stone-50 dark:bg-stone-900/30 rounded-xl p-5">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
-              <div className="w-16 h-16 rounded-full bg-[#73766A]/10 dark:bg-[#404040] border-2 border-[#73766A]/20 dark:border-[#505050] flex items-center justify-center text-[#2D4354] dark:text-[#e5e5e5] font-bold text-lg">
+              <div className="w-16 h-16 rounded-full bg-stone-200 dark:bg-stone-700 flex items-center justify-center text-black dark:text-white font-bold text-lg">
                 {currentUser.avatar}
               </div>
               <div>
-                <div className="font-semibold text-[#2D4354] dark:text-[#e5e5e5] text-lg">Ваше место</div>
-                <div className="text-sm text-[#73766A] dark:text-[#a0a0a0]">#{currentUser.rank} в рейтинге</div>
+                <div className="font-semibold text-black dark:text-white text-lg">Ваше место</div>
+                <div className="text-sm text-stone-600 dark:text-stone-400">#{currentUser.rank} в рейтинге</div>
               </div>
             </div>
             <div className="text-right">
-              <div className="text-2xl font-bold text-[#2D4354] dark:text-[#e5e5e5]">{currentUser.score}</div>
-              <div className="text-sm text-[#73766A] dark:text-[#a0a0a0]">баллов</div>
+              <div className="text-2xl font-bold text-black dark:text-white">{currentUser.score}</div>
+              <div className="text-sm text-stone-600 dark:text-stone-400">баллов</div>
             </div>
           </div>
-          <div className="mt-4 pt-4 border-t border-[#73766A]/10 dark:border-[#404040] flex items-center gap-6">
+          <div className="mt-4 pt-4 flex items-center gap-6">
             <div>
-              <div className="text-xs text-[#73766A] dark:text-[#a0a0a0] mb-1">Серия</div>
-              <div className="font-semibold text-[#2D4354] dark:text-[#e5e5e5]">{currentUser.streak} дней</div>
+              <div className="text-xs text-stone-600 dark:text-stone-400 mb-1">Серия</div>
+              <div className="font-semibold text-black dark:text-white">{currentUser.streak} дней</div>
             </div>
             <div>
-              <div className="text-xs text-[#73766A] dark:text-[#a0a0a0] mb-1">Пройдено тестов</div>
-              <div className="font-semibold text-[#2D4354] dark:text-[#e5e5e5]">{currentUser.testsCompleted}</div>
+              <div className="text-xs text-stone-600 dark:text-stone-400 mb-1">Пройдено тестов</div>
+              <div className="font-semibold text-black dark:text-white">{currentUser.testsCompleted}</div>
             </div>
           </div>
         </div>
       )}
 
       {/* Leaderboard */}
-      <div className="bg-white dark:bg-[#252525] rounded-xl border border-[#73766A]/10 dark:border-[#404040] shadow-sm overflow-hidden transition-colors">
+      <div className="bg-stone-50 dark:bg-stone-900/30 rounded-xl overflow-hidden">
         {leaderboard.length > 0 ? (
-          <div className="divide-y divide-[#73766A]/10">
+          <div className="divide-y divide-stone-200 dark:divide-stone-700">
             {leaderboard.map((entry) => {
               const badge = getRankBadge(entry.rank);
               const bgColor = getRankColor(entry.rank);
@@ -145,9 +143,7 @@ export default function LeaderboardPage() {
               return (
                 <div
                   key={entry.rank}
-                  className={`p-4 ${bgColor} border-l-4 ${
-                    entry.rank <= 3 ? "border-[#9E6752]" : "border-transparent"
-                  }`}
+                  className={`p-4 ${bgColor}`}
                 >
                   <div className="flex items-center gap-4">
                     {/* Rank */}
@@ -155,19 +151,19 @@ export default function LeaderboardPage() {
                       {badge ? (
                         <span className="text-2xl">{badge}</span>
                       ) : (
-                        <span className="text-lg font-bold text-[#73766A]">#{entry.rank}</span>
+                        <span className="text-lg font-bold text-black">#{entry.rank}</span>
                       )}
                     </div>
 
                     {/* Avatar */}
-                    <div className="w-12 h-12 rounded-full bg-[#73766A]/10 dark:bg-[#404040] border border-[#73766A]/20 dark:border-[#505050] flex items-center justify-center text-[#2D4354] dark:text-[#e5e5e5] font-semibold shrink-0">
+                    <div className="w-12 h-12 rounded-full bg-stone-200 dark:bg-stone-700 flex items-center justify-center text-black dark:text-white font-semibold shrink-0">
                       {entry.avatar}
                     </div>
 
                     {/* Name */}
                     <div className="flex-1">
-                      <div className="font-semibold text-[#2D4354] dark:text-[#e5e5e5]">{entry.name}</div>
-                      <div className="text-sm text-[#73766A] dark:text-[#a0a0a0] flex items-center gap-3 mt-1">
+                      <div className="font-semibold text-black dark:text-white">{entry.name}</div>
+                      <div className="text-sm text-stone-600 dark:text-stone-400 flex items-center gap-3 mt-1">
                         <span className="flex items-center gap-1">
                           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
@@ -179,8 +175,8 @@ export default function LeaderboardPage() {
 
                     {/* Score */}
                     <div className="text-right">
-                      <div className="text-xl font-bold text-[#2D4354] dark:text-[#e5e5e5]">{entry.score}</div>
-                      <div className="text-xs text-[#73766A] dark:text-[#a0a0a0]">баллов</div>
+                      <div className="text-xl font-bold text-black dark:text-white">{entry.score}</div>
+                      <div className="text-xs text-stone-600 dark:text-stone-400">баллов</div>
                     </div>
                   </div>
                 </div>
@@ -189,8 +185,8 @@ export default function LeaderboardPage() {
           </div>
         ) : (
           <div className="text-center py-12">
-            <p className="text-[#73766A] dark:text-[#a0a0a0]">Рейтинг пока пуст</p>
-            <p className="text-sm text-[#73766A] dark:text-[#a0a0a0] mt-2">Пройдите тесты, чтобы попасть в рейтинг!</p>
+            <p className="text-stone-600 dark:text-stone-400">Рейтинг пока пуст</p>
+            <p className="text-sm text-stone-600 dark:text-stone-400 mt-2">Пройдите тесты, чтобы попасть в рейтинг!</p>
           </div>
         )}
       </div>
@@ -198,7 +194,7 @@ export default function LeaderboardPage() {
       {/* Load More */}
       {leaderboard.length >= 10 && (
         <div className="text-center">
-          <button className="px-6 py-2 rounded-lg font-medium text-[#2D4354] dark:text-[#e5e5e5] border border-[#73766A]/20 dark:border-[#404040] hover:bg-[#FED7A5]/20 dark:hover:bg-[#404040] transition-colors">
+          <button className="px-6 py-2 rounded-lg font-medium text-black dark:text-white bg-stone-200 dark:bg-stone-700">
             Показать больше
           </button>
         </div>

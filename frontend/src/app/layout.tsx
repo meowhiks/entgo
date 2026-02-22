@@ -34,8 +34,10 @@ export default function RootLayout({
                 const stored = localStorage.getItem('theme');
                 const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
                 const theme = stored || (systemDark ? 'dark' : 'light');
-                if (theme === 'dark' || (!stored && systemDark)) {
+                if (theme === 'dark') {
                   document.documentElement.classList.add('dark');
+                } else {
+                  document.documentElement.classList.remove('dark');
                 }
               })();
             `,

@@ -15,7 +15,7 @@ export default function AuthPanel() {
         {/* ENTgo на картинке, внизу, крупнее */}
         <div className="absolute bottom-6 left-0 right-0 flex justify-center">
           <span className="text-4xl md:text-5xl font-bold text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]">
-            ENT<span className="text-[#FED7A5]">go</span>
+            ENT<span className="text-[#afcad0]">go</span>
           </span>
         </div>
       </div>

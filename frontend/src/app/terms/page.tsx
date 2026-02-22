@@ -4,26 +4,26 @@ import Link from "next/link";
 
 export default function TermsPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFFAF5] dark:bg-[#1a1a1a] transition-colors">
+    <div className="min-h-screen flex flex-col bg-white dark:bg-[#1a1a1a]">
       <Header />
 
       <main className="flex-1 pt-32 pb-20 px-6 md:px-10">
         <div className="max-w-5xl mx-auto">
-          <Link href="/" className="inline-flex items-center gap-2 text-[#73766A] dark:text-[#a0a0a0] hover:text-[#2D4354] dark:hover:text-[#e5e5e5] mb-8 transition-colors">
+          <Link href="/" className="inline-flex items-center gap-2 text-black/70 dark:text-white/70 mb-8">
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
             </svg>
             Назад на главную
           </Link>
 
-          <h1 className="text-4xl font-bold text-[#2D4354] dark:text-[#e5e5e5] mb-8">Условия использования</h1>
+          <h1 className="text-4xl font-bold text-black dark:text-white mb-8">Условия использования</h1>
 
           <div className="prose prose-lg max-w-none">
-            <div className="bg-white/70 dark:bg-[#252525]/70 backdrop-blur-sm rounded-[20px] p-10 md:p-12 border border-[#73766A]/10 dark:border-[#404040] space-y-8 text-[#534145] dark:text-[#a0a0a0] text-base md:text-lg leading-relaxed transition-colors">
-              <p className="text-[#73766A] dark:text-[#a0a0a0] text-sm">Последнее обновление: 25 января 2025 г.</p>
+            <div className="bg-white dark:bg-white rounded-[20px] p-10 md:p-12 border border-[#c0e0de] dark:border-[#3a4a4a] space-y-8 text-black dark:text-white/90 text-base md:text-lg leading-relaxed">
+              <p className="text-black/70 dark:text-white/70 text-sm">Последнее обновление: 25 января 2025 г.</p>
 
               <section>
-                <h2 className="text-2xl font-bold text-[#2D4354] dark:text-[#e5e5e5] mb-4">1. Принятие условий</h2>
+                <h2 className="text-2xl font-bold text-black dark:text-white mb-4">1. Принятие условий</h2>
                 <p>
                   Используя сервис ENTgo, вы подтверждаете, что прочитали, поняли и согласны соблюдать
                   настоящие Условия использования. Если вы не согласны с какими-либо условиями, пожалуйста,
@@ -32,7 +32,7 @@ export default function TermsPage() {
               </section>
 
               <section>
-                <h2 className="text-2xl font-bold text-[#2D4354] dark:text-[#e5e5e5] mb-4">2. Описание сервиса</h2>
+                <h2 className="text-2xl font-bold text-black dark:text-white mb-4">2. Описание сервиса</h2>
                 <p>
                   ENTgo — это образовательная платформа для подготовки к Единому Национальному Тестированию (ЕНТ).
                   Сервис предоставляет пробные тесты, аналитику результатов и систему ежедневной практики (streak).
@@ -40,7 +40,7 @@ export default function TermsPage() {
               </section>
 
               <section>
-                <h2 className="text-2xl font-bold text-[#2D4354] dark:text-[#e5e5e5] mb-4">3. Регистрация и аккаунт</h2>
+                <h2 className="text-2xl font-bold text-black dark:text-white mb-4">3. Регистрация и аккаунт</h2>
                 <ul className="list-disc pl-6 space-y-2">
                   <li>Для использования всех функций Сервиса необходима регистрация</li>
                   <li>Вы несёте ответственность за сохранность данных своего аккаунта</li>
@@ -50,7 +50,7 @@ export default function TermsPage() {
               </section>
 
               <section>
-                <h2 className="text-2xl font-bold text-[#2D4354] dark:text-[#e5e5e5] mb-4">4. VIP-подписка</h2>
+                <h2 className="text-2xl font-bold text-black dark:text-white mb-4">4. VIP-подписка</h2>
                 <ul className="list-disc pl-6 space-y-2">
                   <li>VIP-подписка предоставляет доступ к расширенным функциям Сервиса</li>
                   <li>Оплата производится ежемесячно</li>
@@ -60,7 +60,7 @@ export default function TermsPage() {
               </section>
 
               <section>
-                <h2 className="text-2xl font-bold text-[#2D4354] dark:text-[#e5e5e5] mb-4">5. Правила использования</h2>
+                <h2 className="text-2xl font-bold text-black dark:text-white mb-4">5. Правила использования</h2>
                 <p>При использовании Сервиса запрещается:</p>
                 <ul className="list-disc pl-6 space-y-2 mt-4">
                   <li>Копировать, распространять или публиковать материалы тестов</li>
@@ -72,7 +72,7 @@ export default function TermsPage() {
               </section>
 
               <section>
-                <h2 className="text-2xl font-bold text-[#2D4354] dark:text-[#e5e5e5] mb-4">6. Интеллектуальная собственность</h2>
+                <h2 className="text-2xl font-bold text-black dark:text-white mb-4">6. Интеллектуальная собственность</h2>
                 <p>
                   Все материалы Сервиса, включая тексты, изображения, дизайн и программный код, являются
                   интеллектуальной собственностью ENTgo и защищены законодательством об авторском праве.
@@ -80,7 +80,7 @@ export default function TermsPage() {
               </section>
 
               <section>
-                <h2 className="text-2xl font-bold text-[#2D4354] dark:text-[#e5e5e5] mb-4">7. Ограничение ответственности</h2>
+                <h2 className="text-2xl font-bold text-black dark:text-white mb-4">7. Ограничение ответственности</h2>
                 <p>
                   ENTgo не гарантирует конкретных результатов на реальном ЕНТ. Сервис предоставляется
                   «как есть», и мы не несём ответственности за любые убытки, связанные с использованием Сервиса.
@@ -88,7 +88,7 @@ export default function TermsPage() {
               </section>
 
               <section>
-                <h2 className="text-2xl font-bold text-[#2D4354] dark:text-[#e5e5e5] mb-4">8. Изменение условий</h2>
+                <h2 className="text-2xl font-bold text-black dark:text-white mb-4">8. Изменение условий</h2>
                 <p>
                   Мы оставляем за собой право изменять настоящие Условия в любое время. Об изменениях
                   мы уведомим вас по электронной почте или через Сервис.
@@ -96,7 +96,7 @@ export default function TermsPage() {
               </section>
 
               <section>
-                <h2 className="text-2xl font-bold text-[#2D4354] dark:text-[#e5e5e5] mb-4">9. Применимое право</h2>
+                <h2 className="text-2xl font-bold text-black dark:text-white mb-4">9. Применимое право</h2>
                 <p>
                   Настоящие Условия регулируются законодательством Республики Казахстан. Все споры
                   подлежат рассмотрению в судах Республики Казахстан.
@@ -104,12 +104,12 @@ export default function TermsPage() {
               </section>
 
               <section>
-                <h2 className="text-2xl font-bold text-[#2D4354] dark:text-[#e5e5e5] mb-4">10. Контакты</h2>
+                <h2 className="text-2xl font-bold text-black dark:text-white mb-4">10. Контакты</h2>
                 <p>
                   По вопросам, связанным с Условиями использования:
                 </p>
                 <p className="mt-4">
-                  <strong className="text-[#2D4354] dark:text-[#e5e5e5]">Email:</strong> support@entgo.kz
+                  <strong className="text-black dark:text-white">Email:</strong> support@entgo.kz
                 </p>
               </section>
             </div>
